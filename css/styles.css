@@ -1,0 +1,70 @@
+body {
+    background-color: #f8f9fa; /* Light background color */
+    font-family: Arial, sans-serif; /* Custom font */
+}
+
+.navbar {
+    background-color: #343a40; /* Dark navbar */
+}
+
+.navbar-nav {
+    flex-direction: row !important; /* Force horizontal layout */
+}
+
+.navbar-brand {
+    color: #ffffff !important; /* White text for navbar brand */
+    font-size: 1.5rem !important; /* Half of previous size */
+    font-weight: bold; /* Make it bold */
+}
+
+.navbar-brand:hover {
+    color: #ffc107 !important; /* Yellow text on hover */
+}
+
+/* Style for navbar buttons */
+.navbar-nav .btn {
+    background-color: #ffffff !important; /* White background */
+    color: #343a40 !important; /* Dark text */
+    border: 2px solid #ffffff !important; /* White border */
+}
+
+.navbar-nav .btn:hover {
+    background-color: #ffc107 !important; /* Yellow background on hover */
+    color: #343a40 !important; /* Keep dark text */
+    border-color: #ffc107 !important; /* Yellow border on hover */
+}
+
+.container {
+    margin-top: 20px; /* Spacing for the container */
+}
+
+.footer {
+    background-color: #343a40; /* Dark footer */
+    color: #ffffff; /* White text for footer */
+    text-align: center; /* Centered text */
+    padding: 10px 0; /* Padding for footer */
+}
+
+/* User ID 입력 필드 스타일 */
+#userId {
+    border: 2px solid #dc3545; /* 기본 빨간색 테두리 */
+    transition: border-color 0.3s ease;
+}
+
+#userId.valid {
+    border-color: #0d6efd !important; /* 유효할 때 파란색 */
+}
+
+#userId.invalid {
+    border-color: #dc3545 !important; /* 유효하지 않을 때 빨간색 */
+}
+
+#userIdFeedback div {
+    color: #dc3545; /* 기본 빨간색 */
+    font-size: 0.9em;
+    margin-top: 2px;
+}
+
+#userIdFeedback div.valid {
+    color: #198754; /* 조건 만족 시 초록색 */
+}

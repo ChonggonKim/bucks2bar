@@ -1,0 +1,11 @@
+{
+  "name": "bucks2bar",
+  "version": "1.0.0",
+  "description": "The bucks2bar project is a web application that utilizes Bootstrap for responsive design and user-friendly interfaces. This project includes custom styles and JavaScript functionality to enhance the user experience.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}

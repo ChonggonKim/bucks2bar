@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bucks2Bar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Dark Horizontal Navigation Bar -->
+    <nav class="navbar navbar-expand navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fs-1" href="#">Bucks2Bar</a>
+        </div>
+    </nav>
+
+    <header class="bg-primary text-white py-4">
+        <div class="container">
+            <h1>Bucks2Bar</h1>
+            <p>당신의 최고의 바 경험을 위해!</p>
+        </div>
+    </header>
+    
+    <!-- User ID 입력 섹션 -->
+    <div class="container mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">사용자 ID 설정</h5>
+                <div class="mb-3">
+                    <label for="userId" class="form-label">User ID</label>
+                    <input type="text" class="form-control" id="userId" placeholder="ID를 입력하세요">
+                    <div id="userIdFeedback" class="form-text mt-2">
+                        <div>✓ 8자 이상</div>
+                        <div>✓ 대문자 최소 1개 포함</div>
+                        <div>✓ 특수문자 최소 1개 포함</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap Tabs -->
+    <div class="container mt-4">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="data-tab" data-bs-toggle="tab" data-bs-target="#data" type="button" role="tab" aria-controls="data" aria-selected="true">데이터</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="chart-tab" data-bs-toggle="tab" data-bs-target="#chart" type="button" role="tab" aria-controls="chart" aria-selected="false">차트</button>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="data" role="tabpanel" aria-labelledby="data-tab">
+                <div class="p-4">
+                    <h3>월별 수입 및 지출 데이터</h3>
+                    
+                    <!-- 12개월 데이터 카드 그리드 -->
+                    <div class="row" id="monthlyCardsContainer">
+                        <!-- JavaScript로 동적 생성 -->
+                    </div>
+                    
+                    <!-- 연간 합계 -->
+                    <div class="card mt-4 bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title">연간 합계</h5>
+                            <div class="row text-center">
+                                <div class="col-md-4">
+                                    <p class="mb-0 text-muted">총 수입</p>
+                                    <h5 class="text-primary" id="totalIncome">49,100,000원</h5>
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="mb-0 text-muted">총 지출</p>
+                                    <h5 class="text-danger" id="totalExpense">39,300,000원</h5>
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="mb-0 text-muted">총 차액</p>
+                                    <h5 class="text-success" id="totalDifference">+9,800,000원</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="chart" role="tabpanel" aria-labelledby="chart-tab">
+                <div class="p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="mb-0">월별 수입 및 지출 차트</h4>
+                        <button class="btn btn-sm btn-success" id="downloadChart1">
+                            <i class="bi bi-download"></i> 이미지 다운로드
+                        </button>
+                    </div>
+                    <div class="mb-3">
+                        <div style="position: relative; height: 200px; width: 100%;">
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
+                        <h4 class="mb-0">월별 차액 및 누적 잔액</h4>
+                        <button class="btn btn-sm btn-success" id="downloadChart2">
+                            <i class="bi bi-download"></i> 이미지 다운로드
+                        </button>
+                    </div>
+                    <div class="mb-3">
+                        <div style="position: relative; height: 200px; width: 100%;">
+                            <canvas id="differenceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p>&copy; 2023 Bucks2Bar. 모든 권리 보유.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
